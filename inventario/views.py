@@ -6,12 +6,12 @@ from .forms import ProductoForm
 
 class ProductoListView(ListView):
     model = Producto
-    template_name = 'inventario/lista.html'
+    template_name = 'producto_fomulario.html'
     context_object_name = 'productos'
 
 
 class ProductoCreateView(CreateView):
     model = Producto
     form_class = ProductoForm
-    template_name = 'inventario/producto_formulario.html'
+    template_name = 'producto_formulario.html'
     success_url = reverse_lazy('lista')
