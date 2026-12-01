@@ -1,0 +1,24 @@
+{% extends 'inventario/base.html' %}
+
+{% block contenido %}
+<h2 class="mb-4">Catálogo de productos</h2>
+<div class="row">
+    {% for producto in productos %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" style="height: 200px; object-fit: cover;">
+            {% else %}
+                <div class="card-img-top bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">Sin imagen</div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ producto.nombre }}</h5>
+                <p class="card-text">Precio: ${{ producto.precio }} | Stock: {{ producto.stock }}</p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Todavía no hay productos registrados.</p>
+    {% endfor %}
+</div>
+{% endblock %}
